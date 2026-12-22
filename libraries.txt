@@ -1,4 +1,0 @@
-# Arduino libraries required by the Wokwi project
-DHT sensor library (Adafruit)
-Adafruit GFX Library
-Adafruit SSD1306
