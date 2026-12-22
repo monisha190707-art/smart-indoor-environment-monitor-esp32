@@ -1,155 +1,93 @@
-
 # Smart Indoor Environment Monitoring System Using ESP32
 
-## 📌 Project Description
+A beginner-friendly, simulation-only embedded systems project for Wokwi.
 
-The **Smart Indoor Environment Monitoring System Using ESP32** is a simulation-based embedded system project designed to monitor indoor temperature and humidity levels. It uses an ESP32 microcontroller and a DHT22 sensor to collect environmental data.
+## Project summary
 
-The measured values are displayed on an OLED screen. A green LED indicates normal conditions, while a red LED and buzzer provide alerts when the readings exceed predefined limits.
+The ESP32 reads temperature and relative humidity from a DHT22 sensor, displays the values on an SSD1306 I2C OLED, and indicates whether the readings are within configured demonstration limits.
 
-This project is developed using Arduino C/C++ and the Wokwi online simulator. It helps beginners understand sensor interfacing, microcontroller programming, and embedded system design.
+- Green LED: readings are within limits
+- Red LED + buzzer: one or more readings are outside limits
+- OLED: temperature, humidity and system status
+- Sampling interval: approximately 2 seconds
 
-## 🎯 Objectives
+## Demonstration thresholds
 
-- Monitor indoor temperature and humidity.
-- Collect environmental data using the DHT22 sensor.
-- Process sensor readings using the ESP32.
-- Display readings on an OLED screen.
-- Indicate normal conditions using a green LED.
-- Provide warning alerts using a red LED and buzzer.
-- Develop and test the system using Wokwi simulation.
+| Measurement | Lower limit | Upper limit |
+|---|---:|---:|
+| Temperature | 18 °C | 30 °C |
+| Relative humidity | 30 % | 70 % |
 
-## 🛠️ Components Required
+These are configurable example values for this project. They are not universal health, comfort or safety limits.
 
-| S.No | Component | Purpose |
-|------|-----------|---------|
-| 1 | ESP32 DevKit V1 | Main controller |
-| 2 | DHT22 Sensor | Measures temperature and humidity |
-| 3 | OLED Display | Displays sensor readings |
-| 4 | Green LED | Indicates normal condition |
-| 5 | Red LED | Indicates warning condition |
-| 6 | Buzzer | Provides audio alerts |
-| 7 | Resistors | Limits LED current |
+## Components in the simulation
 
-## 🔌 Pin Configuration
+- ESP32 DevKit V1
+- DHT22 temperature and humidity sensor
+- SSD1306 128x64 I2C OLED (address 0x3C)
+- Green LED and 220 ohm resistor
+- Red LED and 220 ohm resistor
+- Buzzer
 
-| Component | ESP32 GPIO Pin |
-|-----------|----------------|
-| DHT22 Data | GPIO 4 |
+## Pin connections
+
+| Component signal | ESP32 GPIO / pin |
+|---|---|
+| DHT22 DATA | GPIO 4 |
 | OLED SDA | GPIO 21 |
 | OLED SCL | GPIO 22 |
 | Green LED | GPIO 18 |
 | Red LED | GPIO 19 |
-| Buzzer | GPIO 23 |
+| Buzzer signal | GPIO 23 |
 
-**Note:** Connect all components to a common GND. Use suitable current-limiting resistors for LEDs.
+Power and ground connections are shown in `diagram.json`.
 
-## ⚙️ Working Principle
+## Run in Wokwi
 
-1. The DHT22 sensor measures indoor temperature and humidity.
-2. The sensor sends the readings to the ESP32.
-3. The ESP32 processes the received information.
-4. The OLED display shows the temperature and humidity values.
-5. The ESP32 compares the readings with predefined threshold values.
-6. If the readings are within the configured limits, the green LED turns ON.
-7. If the readings exceed the limits, the red LED and buzzer turn ON.
-8. The monitoring process repeats continuously.
-
-## 📊 Threshold Values
-
-| Parameter | Minimum Value | Maximum Value |
-|-----------|---------------|---------------|
-| Temperature | 18°C | 30°C |
-| Humidity | 30% | 70% |
-
-*These are example demonstration thresholds and can be modified according to project requirements.*
-
-## 💻 Software Requirements
-
-- Arduino IDE
-- Wokwi Online Simulator
-- ESP32 Board Support Package
-- DHT Sensor Library by Adafruit
-- Adafruit GFX Library
-- Adafruit SSD1306 Library
-
-## 🚀 Simulation Procedure
-
-1. Open the Wokwi website.
+1. Open https://wokwi.com/
 2. Create a new ESP32 project.
-3. Add the ESP32 board and required components.
-4. Connect the components according to the pin configuration.
-5. Add the Arduino source code.
-6. Include the required libraries.
-7. Start the simulation.
-8. Observe the temperature and humidity readings.
-9. Change sensor values to test different conditions.
-10. Verify the LED and buzzer responses.
+3. Replace the starter `sketch.ino` with this repository's `sketch.ino`.
+4. Replace `diagram.json` with this repository's `diagram.json`.
+5. Add these Arduino libraries in the Wokwi Library Manager:
+   - DHT sensor library (Adafruit)
+   - Adafruit GFX Library
+   - Adafruit SSD1306
+6. Start the simulation.
+7. Use the DHT22 sensor's interactive controls to vary temperature and humidity.
+8. Observe the OLED, LEDs and buzzer for normal and warning conditions.
 
-## 📈 Expected Output
+Wokwi may resolve library dependencies through its Library Manager. If compilation reports a missing library, add the named library and run again.
 
-| Temperature | Humidity | Expected Status |
-|-------------|----------|-----------------|
-| 25°C | 50% | Normal |
-| 32°C | 55% | Temperature Warning |
-| 27°C | 75% | Humidity Warning |
-| 20°C | 40% | Normal |
+## Test cases
 
-## 🌍 Applications
+| Test | Example input | Expected result |
+|---|---|---|
+| Normal | 25 °C, 50 % RH | Green LED on; red LED and buzzer off |
+| High temperature | 33 °C, 50 % RH | Red LED and buzzer on |
+| High humidity | 24 °C, 78 % RH | Red LED and buzzer on |
+| Low values | 15 °C, 25 % RH | Red LED and buzzer on |
+| Sensor error | Invalid / unavailable reading | OLED shows sensor error; LEDs and buzzer off |
 
-- Smart homes
-- Offices and workplaces
-- Computer laboratories
-- Classrooms
-- Indoor storage rooms
-- Environmental monitoring systems
+Record the actual result of each test after running the simulation. Do not mark a test as passed until you have observed it.
 
-## 🔮 Future Enhancements
-
-- Wi-Fi connectivity
-- Mobile application integration
-- Cloud-based data storage
-- Remote monitoring
-- Automatic ventilation control
-- Historical data analysis
-
-## 📂 Project Structure
+## Repository structure
 
 ```text
 smart-indoor-environment-monitor-esp32/
-│
+├── README.md
 ├── sketch.ino
 ├── diagram.json
 ├── libraries.txt
-├── README.md
-├── .gitignore
-│
-└── docs/
-    └── Week_1_ESP32_Environment_Monitoring_Report.pdf
+└── .gitignore
 ```
 
-## 🧪 Project Status
+## Scope and limitations
 
-**Current Stage:** Simulation-based project design and testing.
+This repository contains a virtual simulation design. It does not claim a physical prototype was assembled or calibrated. The optional Wi-Fi/cloud upload is described in the report as a possible extension and is not included in this base simulation.
 
-Physical hardware implementation has not been performed. Actual simulation screenshots and test results should be added after running the project in Wokwi.
+## Future improvements
 
-## 🔗 Project Links
-
-- **GitHub Repository:** Add your GitHub repository URL here.
-- **Wokwi Simulation:** Add your Wokwi simulation URL here.
-
-## 👩‍💻 Author Details
-
-**Name:** MONISHA A  
-**Organization:** YUVAI INTERN  
-**Department:** CSE (AI & ML)  
-**Date:** 22-12-2026
-
-## 📝 Conclusion
-
-The Smart Indoor Environment Monitoring System using ESP32 demonstrates how sensors and microcontrollers can be combined to monitor indoor environmental conditions. The project provides temperature and humidity measurements with visual and audio alerts. It also provides a foundation for developing future IoT-based environmental monitoring applications.
-
----
-
-**Developed as part of the YUVAI INTERN project.**
+- Add Wi-Fi upload to a dashboard such as ThingSpeak.
+- Add a data logging feature.
+- Add an air-quality sensor in a later version.
+- Build and validate a physical prototype with suitable electrical protection.
