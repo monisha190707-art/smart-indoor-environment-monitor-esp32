@@ -1,4 +1,3 @@
-
 # Smart Indoor Environment Monitoring System Using ESP32
 
 **Intern:** MONISHA A  
@@ -21,18 +20,29 @@
 - DHT22 sensor integration
 - OLED display implementation
 - LED and buzzer control
-- Firmware testing and debugging
+- Firmware development and documentation
 
 [View Week 2 Project](./Week_2_Firmware_Development/)
+
+### Week 3 – Debugging and Performance Optimization
+- Identification of firmware errors and common issues
+- DHT22 sensor error handling
+- Alarm stability improvement using hysteresis
+- Performance optimization using millis()
+- OLED display refresh optimization
+- Revised firmware and validation test cases
+
+[View Week 3 Project](./Week_3_Debugging_Performance_Optimization/)
 
 ## Technologies Used
 - ESP32
 - Arduino C/C++
 - DHT22 Sensor
-- OLED Display
+- SSD1306 OLED Display
+- LED and Buzzer
 - Wokwi Simulator
 
 ## Author
-MONISHA A  
+**MONISHA A**  
 CSE (AI & ML)  
 YUVAI INTERN
