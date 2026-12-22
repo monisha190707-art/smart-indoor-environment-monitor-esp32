@@ -1,7 +1,39 @@
-During Week 4, I worked on system integration and final testing of the Smart Indoor Environment Monitoring System using ESP32. I combined the DHT22 temperature and humidity sensor, OLED display, LEDs, buzzer, and firmware modules into an integrated embedded system.
+# Week 4 – System Integration and Final Testing
 
-I implemented sensor data reading, environmental condition monitoring, OLED display updates, and warning indications using LEDs and a buzzer. I also integrated the debugging improvements from the previous week, including sensor error handling, non-blocking timing, and alarm stability improvements.
+**Project:** Smart Indoor Environment Monitoring System Using ESP32  
+**Intern:** MONISHA A  
+**Organization:** YUVAI INTERN  
+**Department:** CSE (AI & ML)
 
-I prepared system-level test cases to verify normal conditions, abnormal temperature and humidity conditions, sensor errors, and periodic updates. I documented the integration process, hardware connections, firmware structure, possible challenges, and validation procedure.
+## Integration summary
+This folder contains an integrated ESP32 firmware example combining DHT22 sensing, SSD1306 OLED output, status LEDs, buzzer alerting, serial diagnostics, and non-blocking periodic scheduling.
 
-This task helped me improve my skills in embedded system integration, firmware development, debugging, and system-level testing.
+## Files
+- `sketch.ino` – integrated Arduino C++ firmware
+- `diagram.json` – Wokwi starter project layout; complete wiring in the simulator before running
+- `libraries.txt` – required Arduino libraries
+- `docs/Week_4_System_Integration_Final_Testing_Report.pdf` – detailed report
+
+## Pin mapping
+| Module | ESP32 pin |
+|---|---:|
+| DHT22 data | GPIO 4 |
+| OLED SDA / SCL | GPIO 21 / 22 |
+| Green LED | GPIO 18 |
+| Red LED | GPIO 19 |
+| Buzzer | GPIO 23 |
+
+Use a series resistor with each LED. Confirm buzzer current requirements and use a transistor driver if needed. ESP32 GPIO is 3.3 V logic.
+
+## Thresholds
+Temperature: 18–30 °C. Relative humidity: 30–70%. These are configurable demonstration thresholds, not universal safety limits.
+
+## Run and validate
+1. Create/open an ESP32 project in Wokwi.
+2. Add the required components and wire them according to the pin map.
+3. Add the libraries listed in `libraries.txt`.
+4. Paste `sketch.ino` into the project and run the simulation.
+5. Record actual serial logs and screenshots for each test case.
+6. Replace the report's pending validation fields with observed results and add your Wokwi project URL.
+
+**Validation honesty:** This package is a prepared submission template and integrated firmware example. The Wokwi circuit has not been run or verified in this environment. Do not report tests as passed until you execute them and capture evidence.
